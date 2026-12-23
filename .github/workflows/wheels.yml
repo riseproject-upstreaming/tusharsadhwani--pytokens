@@ -44,7 +44,9 @@ jobs:
         run: |
           {
             cibuildwheel --print-build-identifiers --platform linux --archs x86_64 \
-            | pyp 'json.dumps({"only": x, "os": "ubuntu-latest"})'
+            | pyp 'json.dumps({"only": x, "os": "ubuntu-latest"})' \
+            && env -u CIBW_BUILD cibuildwheel --print-build-identifiers --platform linux --archs riscv64 \
+            | pyp 'json.dumps({"only": x, "os": "ubuntu-24.04-riscv"})'
           } | pyp 'json.dumps(list(map(json.loads, lines)))' > /tmp/matrix
         env:
           CIBW_BUILD: "cp39-* cp315-*"
